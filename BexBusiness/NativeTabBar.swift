@@ -59,6 +59,7 @@ enum NativeTabs {
         case "people": return "person.2"
         case "contracts": return "doc.text"
         case "dash": return "chart.bar"
+        case "cash": return "dollarsign.circle"
         case "admin": return "shield"
         case "plan": return "checkmark.seal"
         case "platform": return "globe"
@@ -273,7 +274,12 @@ extension WebViewController: UITabBarDelegate {
         tabBar.selectedItem = idx.map { items[$0] } ?? (v.isEmpty ? nil : items.last)
         items[0].badgeValue = navState.badge.isEmpty ? nil : navState.badge
         items[NativeTabs.tabs.count].badgeValue = navState.moreDot ? "" : nil
-        for (i, t) in NativeTabs.tabs.enumerated() { items[i].title = navState.tabLabels[t.view] ?? t.title }
+        for (i, t) in NativeTabs.tabs.enumerated() {
+            let title = navState.tabLabels[t.view] ?? t.title
+            items[i].title = title
+            // Máy chủ 1.8.0+: chấm công tạm tắt thì mục "att" thành "Đơn từ"
+            if t.view == "att" { items[i].image = UIImage(systemName: title == "Đơn từ" ? "square.and.pencil" : t.symbol) }
+        }
         // chỉ hiện mục nào trang có
         for (i, t) in NativeTabs.tabs.enumerated() { items[i].isEnabled = navState.views.contains { $0.key == t.view } }
     }
