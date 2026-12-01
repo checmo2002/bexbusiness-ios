@@ -1,6 +1,6 @@
-# BexBusiness cho iPhone, iPad và Mac
+# NEOWORLD cho iPhone, iPad và Mac
 
-App BexBusiness cho thiết bị Apple (Powered by Beso). Một project dùng chung cho iPhone, iPad và Mac (Mac Catalyst). Đây là vỏ app gốc bọc giao diện của máy chủ BexBusiness, nên mỗi lần máy chủ cập nhật thì app có tính năng mới ngay, không cần cài lại.
+App NEOWORLD (trước đây là BexBusiness) cho thiết bị Apple. Tên project, target và bundle ID vẫn giữ `BexBusiness` / `vn.beso.bexbusiness` để không mất bản đã cài. Một project dùng chung cho iPhone, iPad và Mac (Mac Catalyst). Đây là vỏ app gốc bọc giao diện của máy chủ BexBusiness, nên mỗi lần máy chủ cập nhật thì app có tính năng mới ngay, không cần cài lại.
 
 Có sẵn:
 - Chọn máy chủ: nhập địa chỉ, hoặc quét mã QR trong cửa sổ "Mở ra internet" của app Windows.

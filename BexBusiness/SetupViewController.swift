@@ -40,8 +40,8 @@ final class SetupViewController: UIViewController, UITextFieldDelegate {
 
         let title = UILabel()
         title.attributedText = {
-            let s = NSMutableAttributedString(string: "Bex", attributes: [.foregroundColor: Theme.text])
-            s.append(NSAttributedString(string: "Business", attributes: [.foregroundColor: Theme.accentText]))
+            let s = NSMutableAttributedString(string: "NEO", attributes: [.foregroundColor: Theme.text])
+            s.append(NSAttributedString(string: "WORLD", attributes: [.foregroundColor: Theme.brandGold]))
             return s
         }()
         title.font = .systemFont(ofSize: 30, weight: .bold)
@@ -72,7 +72,7 @@ final class SetupViewController: UIViewController, UITextFieldDelegate {
         style(scanButton, title: "Quét mã QR", filled: false)
         scanButton.setImage(UIImage(systemName: "qrcode.viewfinder"), for: .normal)
         scanButton.addTarget(self, action: #selector(scanTapped), for: .touchUpInside)
-        style(defaultButton, title: "Dùng máy chủ BexBusiness", filled: false)
+        style(defaultButton, title: "Dùng máy chủ NEOWORLD", filled: false)
         defaultButton.setImage(UIImage(systemName: "arrow.uturn.backward"), for: .normal)
         defaultButton.addTarget(self, action: #selector(useDefaultTapped), for: .touchUpInside)
 
@@ -88,7 +88,7 @@ final class SetupViewController: UIViewController, UITextFieldDelegate {
         #if targetEnvironment(macCatalyst)
         scanButton.isHidden = true // trên Mac không quét QR bằng camera máy tính: dán địa chỉ là nhanh nhất
         #endif
-        let hint = label("Hầu hết công ty dùng chung máy chủ BexBusiness (bexbusiness.xyz) và không cần mục này. Chỉ nhập địa chỉ khi quản trị viên công ty bạn đưa máy chủ riêng.",
+        let hint = label("Hầu hết công ty dùng chung máy chủ NEOWORLD (bexbusiness.xyz) và không cần mục này. Chỉ nhập địa chỉ khi quản trị viên công ty bạn đưa máy chủ riêng.",
                          size: 13, color: Theme.muted)
 
         // logo nằm giữa: bọc trong một view để stack (căn đầy chiều ngang) không kéo giãn ảnh

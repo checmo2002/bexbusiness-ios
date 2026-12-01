@@ -20,7 +20,7 @@
 		</dict>
 	</array>
 	<key>CFBundleDisplayName</key>
-	<string>BexBusiness</string>
+	<string>NEOWORLD</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -47,13 +47,13 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>BexBusiness dùng camera để quét mã QR kết nối máy chủ, đăng nhập trên máy tính, chấm công và để bật hình trong phòng họp.</string>
+	<string>NEOWORLD dùng camera để quét mã QR kết nối máy chủ, đăng nhập trên máy tính, chấm công và để bật hình trong phòng họp.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>BexBusiness dùng micro để bạn nói chuyện trong phòng họp và cuộc gọi.</string>
+	<string>NEOWORLD dùng micro để bạn nói chuyện trong phòng họp và cuộc gọi.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>BexBusiness lưu ảnh và tệp bạn tải về vào thư viện ảnh.</string>
+	<string>NEOWORLD lưu ảnh và tệp bạn tải về vào thư viện ảnh.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>BexBusiness cần truy cập ảnh để bạn gửi ảnh trong tin nhắn và đổi ảnh đại diện.</string>
+	<string>NEOWORLD cần truy cập ảnh để bạn gửi ảnh trong tin nhắn và đổi ảnh đại diện.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

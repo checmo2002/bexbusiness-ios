@@ -3,7 +3,7 @@ import WebKit
 import UserNotifications
 import QuickLook
 
-/// Màn hình chính: giao diện web của máy chủ BexBusiness trong WKWebView.
+/// Màn hình chính: giao diện web của máy chủ NEOWORLD trong WKWebView.
 final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler,
                                 WKScriptMessageHandlerWithReply, WKDownloadDelegate, QLPreviewControllerDataSource {
     private let base: URL
@@ -148,7 +148,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         icon.heightAnchor.constraint(equalToConstant: 48).isActive = true
 
         let title = UILabel()
-        title.text = "Chưa kết nối được BexBusiness"
+        title.text = "Chưa kết nối được NEOWORLD"
         title.font = .systemFont(ofSize: 20, weight: .bold)
         title.textColor = Theme.text
         title.textAlignment = .center
@@ -168,9 +168,9 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         keepCustomLook(retry)
         retry.addTarget(self, action: #selector(retryTapped), for: .touchUpInside)
 
-        // đang dùng máy chủ riêng: cho quay về máy chủ BexBusiness chung
+        // đang dùng máy chủ riêng: cho quay về máy chủ NEOWORLD chung
         let back = errorDefaultButton
-        back.setTitle("Dùng máy chủ BexBusiness", for: .normal)
+        back.setTitle("Dùng máy chủ NEOWORLD", for: .normal)
         back.titleLabel?.font = .systemFont(ofSize: 16, weight: .semibold)
         back.backgroundColor = Theme.card
         back.setTitleColor(Theme.text, for: .normal)
@@ -309,7 +309,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         if loadedOnce && web.url == nil { web.load(URLRequest(url: startURL)) }
     }
 
-    // MARK: - Số tin chưa đọc trên biểu tượng app (tiêu đề trang dạng "(3) BexBusiness")
+    // MARK: - Số tin chưa đọc trên biểu tượng app (tiêu đề trang dạng "(3) NEOWORLD")
 
     private func updateBadge(from title: String?) {
         var n = 0
@@ -317,7 +317,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             n = Int(t[t.index(after: t.startIndex)..<close]) ?? 0
         }
         // tên cửa sổ trên Mac (menu Cửa sổ, Mission Control) và trình chuyển app trên iPad
-        view.window?.windowScene?.title = title?.isEmpty == false ? title : "BexBusiness"
+        view.window?.windowScene?.title = title?.isEmpty == false ? title : "NEOWORLD"
         if #available(iOS 16.0, *) {
             UNUserNotificationCenter.current().setBadgeCount(n) { _ in }
         } else {
@@ -373,7 +373,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         guard let url = navigationAction.request.url else { return decisionHandler(.cancel) }
         if navigationAction.shouldPerformDownload { return decisionHandler(.download) }
         if isOwn(url) {
-            // liên kết tải tệp của BexBusiness có ?dl=1
+            // liên kết tải tệp của NEOWORLD có ?dl=1
             if let q = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems, q.contains(where: { $0.name == "dl" && $0.value == "1" }) {
                 return decisionHandler(.download)
             }
@@ -592,7 +592,7 @@ extension WebViewController {
             let id = body["id"] as? String ?? UUID().uuidString
             let tag = body["tag"] as? String ?? ""
             let c = UNMutableNotificationContent()
-            c.title = (body["title"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? "BexBusiness"
+            c.title = (body["title"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? "NEOWORLD"
             c.body = body["body"] as? String ?? ""
             c.sound = .default
             if !tag.isEmpty { c.threadIdentifier = tag }
