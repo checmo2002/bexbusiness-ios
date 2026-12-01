@@ -62,7 +62,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }
-        windowScene.title = "NEOWORLD"
+        windowScene.title = "NeoBusiness"
         #if targetEnvironment(macCatalyst)
         // thanh tiêu đề gọn: không chữ, không thanh công cụ, không đường kẻ, cùng màu nền với app
         if let tb = windowScene.titlebar {
@@ -96,9 +96,8 @@ enum Theme {
     static let line = UIColor(red: 0x27 / 255, green: 0x2C / 255, blue: 0x37 / 255, alpha: 1)
     static let text = UIColor(red: 0xE8 / 255, green: 0xEA / 255, blue: 0xEE / 255, alpha: 1)
     static let muted = UIColor(red: 0xA3 / 255, green: 0xAB / 255, blue: 0xB9 / 255, alpha: 1)
-    static let accent = UIColor(red: 0xD0 / 255, green: 0x31 / 255, blue: 0x3A / 255, alpha: 1)  // đỏ NEOWORLD
+    static let accent = UIColor(red: 0xD0 / 255, green: 0x31 / 255, blue: 0x3A / 255, alpha: 1)  // đỏ NeoBusiness (Powered by NEOWORLD)
     static let accentText = UIColor(red: 0xFF / 255, green: 0x8A / 255, blue: 0x8F / 255, alpha: 1)  // chữ nhấn trên nền tối
-    static let brandGold = UIColor(red: 0xE8 / 255, green: 0xC1 / 255, blue: 0x6A / 255, alpha: 1)  // vàng NEOWORLD, chỉ dùng cho chữ WORLD
     static let bad = UIColor(red: 0xFF / 255, green: 0x70 / 255, blue: 0x70 / 255, alpha: 1)
 
     /// Giao diện sáng/tối trang web chọn lần trước, nhớ lại để lúc mở app không bị nháy màu
@@ -174,7 +173,7 @@ enum ServerStore {
         case notBex, http(Int), network(String)
         var errorDescription: String? {
             switch self {
-            case .notBex: return "Địa chỉ này không phải máy chủ NEOWORLD."
+            case .notBex: return "Địa chỉ này không phải máy chủ NeoBusiness."
             case .http(let code): return "Máy chủ trả lỗi \(code). Kiểm tra lại địa chỉ."
             case .network(let m): return "Không kết nối được: \(m)"
             }

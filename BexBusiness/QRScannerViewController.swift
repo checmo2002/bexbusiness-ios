@@ -109,7 +109,7 @@ final class QRScannerViewController: UIViewController, AVCaptureMetadataOutputOb
     }
 
     private func denied() {
-        messageLabel.text = "NEOWORLD chưa được dùng camera. Vào Cài đặt → NEOWORLD → bật Camera, hoặc nhập địa chỉ bằng tay."
+        messageLabel.text = "NeoBusiness chưa được dùng camera. Vào Cài đặt → NeoBusiness → bật Camera, hoặc nhập địa chỉ bằng tay."
     }
 
     private func setupCamera() {
