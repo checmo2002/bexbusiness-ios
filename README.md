@@ -9,7 +9,7 @@ Có sẵn:
 - App đứng yên như app gốc (không phóng to cả trang). Bấm **Xem** ở tệp PDF, ảnh, video, Word/Excel thì mở trình xem tài liệu: chụm hai ngón để phóng to, có nút chia sẻ.
 - Số tin chưa đọc hiện trên biểu tượng app.
 - Giao diện sáng/tối, có màn hình báo lỗi khi mất kết nối và nút đổi máy chủ.
-- Thông báo tin nhắn mới của hệ thống (bật trong Cài đặt người dùng của BexBusiness). Trên Mac nhận được cả khi cửa sổ bị che; trên iPhone/iPad chỉ khi app còn mở.
+- Thông báo tin nhắn mới của hệ thống (bật trong Cài đặt người dùng của NeoBusiness). Trên Mac nhận được cả khi cửa sổ bị che; trên iPhone/iPad chỉ khi app còn mở.
 
 **iPad:** xoay ngang/dọc, chia đôi màn hình (Split View), Stage Manager, mở nhiều cửa sổ, kéo thả tệp vào khung chat, bàn phím rời có phím tắt (giữ ⌘ để xem).
 
@@ -42,17 +42,17 @@ Giống iPhone: cắm iPad vào Mac, chọn iPad ở thanh trên cùng của Xco
 1. Mở **BexBusiness.xcodeproj** bằng Xcode, chọn Team như ở bước 4 phần iPhone.
 2. Ở thanh trên cùng, bấm chỗ chọn thiết bị, chọn **My Mac (Mac Catalyst)**.
 3. Bấm **▶**. Lần đầu macOS có thể hỏi mật khẩu máy để cho phép ký app, bấm **Luôn cho phép**.
-4. Muốn có app trong thư mục Applications: trên menu Xcode chọn **Product → Show Build Folder in Finder**, vào `Products/Debug-maccatalyst`, kéo **BexBusiness.app** sang **Applications**.
+4. Muốn có app trong thư mục Applications: trên menu Xcode chọn **Product → Show Build Folder in Finder**, vào `Products/Debug-maccatalyst`, kéo **NeoBusiness.app** sang **Applications**.
 
 Bản Mac ký bằng Apple ID miễn phí chỉ chạy trên chính máy Mac đó.
 
 ## Kết nối máy chủ
 
-- Mở app là vào thẳng máy chủ BexBusiness chung **https://bexbusiness.xyz**: đăng ký hoặc đăng nhập rồi dùng luôn, không phải nhập gì.
+- Mở app là vào thẳng máy chủ NeoBusiness chung **https://bexbusiness.xyz**: đăng ký hoặc đăng nhập rồi dùng luôn, không phải nhập gì.
 - Tài khoản cá nhân chưa thuộc công ty nào vẫn dùng app bình thường. Muốn vào công ty: dán link mời, hoặc trong mục **Thêm** bấm **Quét mã QR mời vào công ty**.
 - Link `bexbusiness://join/<mã>` mở thẳng màn tham gia công ty trong app.
-- Mất mạng thì app hiện "Chưa kết nối được BexBusiness" và tự thử lại sau vài giây.
-- **Nâng cao: máy chủ riêng của công ty.** Ở màn mất kết nối bấm dòng "Nâng cao: máy chủ riêng của công ty", hoặc vào **Cài đặt người dùng → Máy chủ** (Mac: **File → Đổi máy chủ…**). Nhập địa chỉ hoặc quét mã QR. Nút **Dùng máy chủ BexBusiness** đưa app về máy chủ chung.
+- Mất mạng thì app hiện "Chưa kết nối được NeoBusiness" và tự thử lại sau vài giây.
+- **Nâng cao: máy chủ riêng của công ty.** Ở màn mất kết nối bấm dòng "Nâng cao: máy chủ riêng của công ty", hoặc vào **Cài đặt người dùng → Máy chủ** (Mac: **File → Đổi máy chủ…**). Nhập địa chỉ hoặc quét mã QR. Nút **Dùng máy chủ NeoBusiness** đưa app về máy chủ chung.
 
 ## Build thử tự động
 

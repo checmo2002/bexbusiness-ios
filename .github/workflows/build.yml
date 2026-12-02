@@ -45,11 +45,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Chạy máy chủ BexBusiness bản mới nhất
+      - name: Chạy máy chủ NeoBusiness bản mới nhất (kênh neo/)
         run: |
-          curl -sL https://raw.githubusercontent.com/checmo2002/bexbusiness-releases/main/latest.json -o latest.json
+          curl -sL https://raw.githubusercontent.com/checmo2002/bexbusiness-releases/main/neo/latest.json -o latest.json
           F=$(python3 -c "import json;print(json.load(open('latest.json'))['server']['file'])")
-          curl -sL "https://raw.githubusercontent.com/checmo2002/bexbusiness-releases/main/$F" -o server.pack
+          curl -sL "https://raw.githubusercontent.com/checmo2002/bexbusiness-releases/main/neo/$F" -o server.pack
           python3 - <<'PY'
           import gzip, json, base64, os
           p = json.loads(gzip.decompress(open('server.pack','rb').read()))
@@ -61,7 +61,7 @@ jobs:
         run: |
           xcodebuild -project BexBusiness.xcodeproj -scheme BexBusiness -configuration Debug -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build -quiet
-          APP=dd/Build/Products/Debug-iphonesimulator/BexBusiness.app
+          APP=dd/Build/Products/Debug-iphonesimulator/NeoBusiness.app
           DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone 16') and 'Plus' not in x['name'] and 'e' != x['name'][-1]][0])")
           xcrun simctl boot $DEV && xcrun simctl bootstatus $DEV -b
           xcrun simctl status_bar $DEV override --time 9:41 --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
@@ -92,16 +92,16 @@ jobs:
           xcodebuild -project BexBusiness.xcodeproj -scheme BexBusiness -configuration Debug \
             -destination 'platform=macOS,variant=Mac Catalyst' -derivedDataPath ddmac \
             CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= CODE_SIGNING_REQUIRED=NO build -quiet
-          MAC=$(ls -d ddmac/Build/Products/Debug-maccatalyst/BexBusiness.app)
+          MAC=$(ls -d ddmac/Build/Products/Debug-maccatalyst/NeoBusiness.app)
           open "$MAC" && sleep 8
           screencapture -x screenshots/5-mac-chon-may-chu.png
-          osascript -e 'quit app "BexBusiness"' || pkill -x BexBusiness || true
+          osascript -e 'quit app "NeoBusiness"' || pkill -x NeoBusiness || true
           sleep 2
           # app Mac chạy trong sandbox: cài đặt nằm trong thư mục Containers
           defaults write "$HOME/Library/Containers/vn.beso.bexbusiness/Data/Library/Preferences/vn.beso.bexbusiness" bex.serverURL -string http://localhost:3999
           open "$MAC" && sleep 12
           screencapture -x screenshots/6-mac-trang-may-chu.png
-          osascript -e 'quit app "BexBusiness"' || pkill -x BexBusiness || true
+          osascript -e 'quit app "NeoBusiness"' || pkill -x NeoBusiness || true
       - name: Lưu ảnh vào repo
         run: |
           git config user.name "github-actions" && git config user.email "actions@github.com"
