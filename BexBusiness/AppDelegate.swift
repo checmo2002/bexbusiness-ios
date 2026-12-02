@@ -1,4 +1,4 @@
-// BexBusiness cho iPhone, iPad và Mac (Powered by Beso)
+// NeoBusiness cho iPhone, iPad và Mac (Powered by NEOWORLD)
 // Vỏ app gốc bọc giao diện web của máy chủ BexBusiness: chọn máy chủ, quét mã QR, micro/camera cho phòng họp,
 // tải tệp, thông báo tin mới, số tin chưa đọc trên biểu tượng app. Trên Mac chạy bằng Mac Catalyst.
 import UIKit

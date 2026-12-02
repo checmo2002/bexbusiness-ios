@@ -112,7 +112,14 @@ final class SetupViewController: UIViewController, UITextFieldDelegate {
         stack.setCustomSpacing(18, after: defaultButton)
         stack.translatesAutoresizingMaskIntoConstraints = false
 
-        let powered = label("Powered by Beso", size: 12, color: Theme.muted)
+        let poweredLogo = UIImageView(image: UIImage(named: "NeoworldLogo"))  // logo chữ NE∞ORLD, bản nền tối
+        poweredLogo.contentMode = .scaleAspectFit
+        poweredLogo.heightAnchor.constraint(equalToConstant: 18).isActive = true
+        let powered = UIStackView(arrangedSubviews: [label("Powered by", size: 12, color: Theme.muted), poweredLogo])
+        powered.spacing = 6
+        powered.alignment = .center
+        powered.isAccessibilityElement = true
+        powered.accessibilityLabel = "Powered by NEOWORLD"
         powered.translatesAutoresizingMaskIntoConstraints = false
 
         view.addSubview(stack)
